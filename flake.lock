@@ -532,6 +532,23 @@
         "type": "github"
       }
     },
+    "rea": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792917315,
+        "narHash": "sha256-2ADn3U3lvUoB4tCEpzO0rMfYE4sis+5uBiEazcp0gpI=",
+        "owner": "morluto",
+        "repo": "rea",
+        "rev": "160d821ac9a0310afcb8d1fc427862dd6508add5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "morluto",
+        "ref": "rea-agents-6.8.0",
+        "repo": "rea",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -548,6 +565,7 @@
         "nixpkgs-hplip": "nixpkgs-hplip",
         "nu-scripts": "nu-scripts",
         "path-server": "path-server",
+        "rea": "rea",
         "rust-overlay": "rust-overlay",
         "sem": "sem",
         "zellij-autolock": "zellij-autolock",
@@ -602,16 +620,16 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1791104037,
-        "narHash": "sha256-KLtV3sub1+Pj2I2NwUD3sk7kCTxyLmzuLJ9eCpZNWog=",
+        "lastModified": 1793660539,
+        "narHash": "sha256-doreolgtY9224+ZP0I1UiwpllcKEmrXaqdSYsdmX05E=",
         "owner": "Ataraxy-Labs",
         "repo": "sem",
-        "rev": "9eb4ebf90d85274c822f4bd09124e833d61bcfbb",
+        "rev": "04f6990ca0c58fd01e9b78a48fee387596edc983",
         "type": "github"
       },
       "original": {
         "owner": "Ataraxy-Labs",
-        "ref": "v0.27.0",
+        "ref": "v0.29.1",
         "repo": "sem",
         "type": "github"
       }
