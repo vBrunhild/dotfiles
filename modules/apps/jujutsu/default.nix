@@ -3,7 +3,7 @@
 in {
   flake.wrappers.jujutsu = {wlib, ...}: {
     imports = [wlib.wrapperModules.jujutsu];
-    settings = builtins.fromTOML (builtins.readFile ./config.toml);
+    settings = fromTOML (builtins.readFile ./config.toml);
   };
 
   flake.modules.nixos.jujutsu = {
