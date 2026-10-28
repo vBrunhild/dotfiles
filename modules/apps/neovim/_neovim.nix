@@ -1,6 +1,7 @@
 {
   pkgs,
   path-server,
+  ripgrep,
   ...
 }: let
   breadcrumbs = pkgs.vimUtils.buildVimPlugin {
@@ -14,6 +15,8 @@
     withPython3 = false;
     withRuby = false;
     withNodeJs = false;
+    # configured rg only inside neovim, the shell keeps the plain one
+    wrapperArgs = ["--prefix" "PATH" ":" "${ripgrep}/bin"];
     luaRcContent = builtins.readFile ./init.lua;
     plugins = [
       breadcrumbs
@@ -71,7 +74,6 @@ in
       pkgs.markdown-oxide
       pkgs.nil
       pkgs.nixd
-      pkgs.ripgrep
       pkgs.taplo
       pkgs.vscode-langservers-extracted
     ];
