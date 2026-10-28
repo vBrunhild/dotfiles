@@ -42,7 +42,7 @@
     };
 
     sem = {
-      url = "github:Ataraxy-Labs/sem/v0.27.0";
+      url = "github:Ataraxy-Labs/sem/v0.29.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -78,6 +78,11 @@
 
     zellij-autolock = {
       url = "github:fresh2dev/zellij-autolock?ref=0.3.0";
+      flake = false;
+    };
+
+    rea = {
+      url = "github:morluto/rea?ref=rea-agents-6.8.0";
       flake = false;
     };
 

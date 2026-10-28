@@ -21,6 +21,7 @@
       openssh
       playwright-cli
       podman
+      rea
       ripgrep
       sem
       ssh
