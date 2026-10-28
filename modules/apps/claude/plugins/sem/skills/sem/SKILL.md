@@ -31,7 +31,7 @@ Every verb takes `--json`.
 
 ## Use the MCP tools first
 
-If the agent has the sem MCP server (tools named `mcp__sem__*`), call those
+If the agent has the sem MCP server (tools named `mcp__plugin_sem_sem__*`), call those
 instead of running `sem` in a shell. They return compact results and carry
 `elapsed_ms`. If they are deferred, load them first rather than falling back
 to Bash.
