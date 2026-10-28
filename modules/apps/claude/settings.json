@@ -4,11 +4,37 @@
     "pr": ""
   },
   "permissions": {
-    "defaultMode": "default"
+    "allow": [
+      "Bash(nix eval *)",
+      "Bash(sem *)",
+      "Bash(tuicr *)",
+      "Bash(nix flake check *)",
+      "Bash(nix flake metadata *)",
+      "Bash(nix flake show *)",
+      "Bash(cd *)",
+      "Bash(jj describe *)",
+      "Bash(rg *)",
+      "Bash(nix fmt *)"
+    ],
+    "deny": [
+      "Bash(git * push*)",
+      "Bash(jj * git push*)",
+      "Bash(git push*)",
+      "Bash(jj git push*)",
+      "Bash(deploy *)",
+      "Bash(agenix *)"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(nix run *)"
+    ],
+    "defaultMode": "auto"
   },
-  "model": "opus[1m]",
+  "model": "opus",
+  "worktree": {
+    "baseRef": "fresh"
+  },
   "enabledPlugins": {
-    "delta@zed-industries": true,
     "cc-plugin-telemetry@builtin": false,
     "cc-plugin-agents-md@builtin": false,
     "cc-plugin-diff@builtin": false,
@@ -23,6 +49,7 @@
       }
     }
   },
+  "feedbackDrafts": "off",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"
@@ -33,6 +60,9 @@
   "tui": "fullscreen",
   "theme": "custom:palette",
   "editorMode": "vim",
+  "autoCompactEnabled": true,
   "switchModelsOnFlag": true,
-  "autoScrollEnabled": true
+  "autoScrollEnabled": true,
+  "fileCheckpointingEnabled": false,
+  "useAutoModeDuringPlan": true
 }
