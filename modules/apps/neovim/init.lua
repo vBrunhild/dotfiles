@@ -362,6 +362,16 @@ vim.lsp.config["*"] = {
     root_markers = { ".git" },
 }
 
+vim.lsp.config("elixirls", {
+    root_markers = { "mix.exs", ".git" },
+    settings = {
+        elixirLS = {
+            dialyzerEnabled = true,
+            dialyzerFormat = "dialyxir_long",
+        }
+    }
+})
+
 vim.lsp.config("harper_ls", {
     filetypes = {
         "gitcommit",
@@ -418,8 +428,10 @@ vim.lsp.enable({
     "ansiblels",
     "clangd",
     "cssls",
+    "dexter",
     "docker_language_server",
     "dprint",
+    "elixirls",
     "golangci_lint_ls",
     "gopls",
     "groovyls",
