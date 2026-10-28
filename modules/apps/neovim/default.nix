@@ -1,11 +1,20 @@
-{inputs, ...}: let
+{
+  config,
+  inputs,
+  ...
+}: let
+  inherit (config.flake) wrappers;
+
   packages = pkgs: rec {
     path-server = pkgs.callPackage ./_path-server.nix {
       inherit inputs;
       craneLib = inputs.crane.mkLib pkgs;
     };
 
-    neovim = pkgs.callPackage ./_neovim.nix {inherit path-server;};
+    neovim = pkgs.callPackage ./_neovim.nix {
+      inherit path-server;
+      ripgrep = wrappers.ripgrep.wrap {inherit pkgs;};
+    };
   };
 in {
   perSystem = {pkgs, ...}: {
