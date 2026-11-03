@@ -3,7 +3,11 @@
   hm = config.flake.modules.homeManager;
   theme = import ./_theme.nix {inherit config;};
 in {
-  flake.modules.nixos.claude = {pkgs, ...}: let
+  flake.modules.nixos.claude = {
+    lib,
+    pkgs,
+    ...
+  }: let
     claude-code = pkgs.claude-code.override {
       manifest = {
         version = "2.1.310";
@@ -15,8 +19,17 @@ in {
         };
       };
     };
+
+    claude-wrapped = pkgs.symlinkJoin {
+      inherit (claude-code) name meta;
+      paths = [claude-code];
+      nativeBuildInputs = [pkgs.makeBinaryWrapper];
+      postBuild = ''
+        wrapProgram $out/bin/claude --set TE_PYTHON ${lib.getExe pkgs.python3}
+      '';
+    };
   in {
-    environment.systemPackages = [claude-code];
+    environment.systemPackages = [claude-wrapped];
     home-manager.users.${username}.imports = [hm.claude];
   };
 
