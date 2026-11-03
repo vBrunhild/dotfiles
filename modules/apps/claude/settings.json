@@ -36,6 +36,7 @@
   },
   "enabledPlugins": {
     "tokeneconomizer@tokeneconomizer": true,
+    "egm@egm": true,
     "cc-plugin-telemetry@builtin": false,
     "cc-plugin-agents-md@builtin": false,
     "cc-plugin-diff@builtin": false,
@@ -47,6 +48,12 @@
       "source": {
         "source": "github",
         "repo": "microsoft/TokenEconomizer"
+      }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
       }
     },
     "zed-industries": {
