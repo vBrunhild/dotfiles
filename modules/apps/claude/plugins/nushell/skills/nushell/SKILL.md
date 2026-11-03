@@ -15,6 +15,12 @@ Nushell is a structured-data shell. Commands pass **tables, records, and lists**
 
 **NEVER use bare `print` in MCP stdio mode.** Output will be lost (returns empty `[]`). Use `print -e "msg"` for stderr, or just return the value (implicit return).
 
+**In MCP, `cmd1; cmd2; cmd3` only returns the LAST command's output.** (MCP only - `nu -c` behaves normally.) To check several things in one call, return a record:
+```nu
+# WRONG:  git branch --show-current; ls | length    → only the length
+{ branch: (git branch --show-current), files: (ls | length) }
+```
+
 **String interpolation uses parentheses, NOT curly braces:**
 ```nu
 # WRONG:  $"hello {$name}"
