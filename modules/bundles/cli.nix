@@ -13,6 +13,7 @@
       direnv
       git
       gnupg
+      inspect
       jujutsu
       neovim
       nh
