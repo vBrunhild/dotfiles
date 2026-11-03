@@ -35,6 +35,7 @@
     "baseRef": "fresh"
   },
   "enabledPlugins": {
+    "tokeneconomizer@tokeneconomizer": true,
     "cc-plugin-telemetry@builtin": false,
     "cc-plugin-agents-md@builtin": false,
     "cc-plugin-diff@builtin": false,
@@ -42,6 +43,12 @@
     "cc-plugin-sec-default@builtin": false
   },
   "extraKnownMarketplaces": {
+    "tokeneconomizer": {
+      "source": {
+        "source": "github",
+        "repo": "microsoft/TokenEconomizer"
+      }
+    },
     "zed-industries": {
       "source": {
         "source": "github",
