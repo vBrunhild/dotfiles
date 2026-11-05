@@ -14,7 +14,8 @@
       "Bash(cd *)",
       "Bash(jj describe *)",
       "Bash(rg *)",
-      "Bash(nix fmt *)"
+      "Bash(nix fmt *)",
+      "Bash(beans *)"
     ],
     "deny": [
       "Bash(git * push*)",
@@ -22,15 +23,17 @@
       "Bash(git push*)",
       "Bash(jj git push*)",
       "Bash(deploy *)",
-      "Bash(agenix *)"
+      "Bash(agenix *)",
+      "Read(**/dbhub.toml)",
+      "Edit(**/dbhub.toml)",
+      "Bash(*dbhub.toml*)"
     ],
     "ask": [
-      "Bash(rm *)",
       "Bash(nix run *)"
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "sonnet",
   "worktree": {
     "baseRef": "fresh"
   },
