@@ -87,6 +87,11 @@
       flake = false;
     };
 
+    dbhub = {
+      url = "github:bytebase/dbhub?ref=v1.5.1";
+      flake = false;
+    };
+
     bitbucket-cli = {
       url = "github:avivsinai/bitbucket-cli?ref=v0.32.1";
       flake = false;

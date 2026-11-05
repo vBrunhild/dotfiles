@@ -7,6 +7,7 @@
       boring
       bottom
       claude
+      dbhub
       cli-tools
       delta
       dev-tools

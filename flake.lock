@@ -69,6 +69,23 @@
         "type": "github"
       }
     },
+    "dbhub": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793689070,
+        "narHash": "sha256-U77WuLsTL1XKbuucq3azhnU+WHxXQ5jaI1C00Z1NXyc=",
+        "owner": "bytebase",
+        "repo": "dbhub",
+        "rev": "280c0ed734864e45515b38a5daa273c5372592d4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bytebase",
+        "ref": "v1.5.1",
+        "repo": "dbhub",
+        "type": "github"
+      }
+    },
     "delta": {
       "inputs": {
         "nixpkgs": [
@@ -670,6 +687,7 @@
         "agenix": "agenix",
         "bitbucket-cli": "bitbucket-cli",
         "crane": "crane",
+        "dbhub": "dbhub",
         "delta": "delta",
         "determinate": "determinate",
         "flake-parts": "flake-parts_2",
