@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "dbhub": {
+      "command": "dbhub",
+      "args": [
+        "--transport",
+        "stdio"
+      ],
+      "enabled": false
+    },
+    "inspect": {
+      "command": "inspect-mcp"
+    },
+    "nushell": {
+      "command": "nu",
+      "args": [
+        "--mcp"
+      ]
+    },
+    "rea": {
+      "command": "rea",
+      "args": [
+        "mcp"
+      ],
+      "enabled": false
+    },
+    "sem": {
+      "command": "sem",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

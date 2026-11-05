@@ -21,6 +21,7 @@
       nix-ld
       nushell
       openssh
+      pi
       playwright-cli
       podman
       rea

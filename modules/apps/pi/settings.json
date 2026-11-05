@@ -5,6 +5,7 @@
   "defaultProvider": "openrouter",
   "defaultModel": "z-ai/glm-5.2",
   "defaultThinkingLevel": "off",
+  "defaultTools": ["+codemode"],
   "enableInstallTelemetry": false,
   "quietStartup": false,
   "packages": [
@@ -12,5 +13,7 @@
     "npm:@juicesharp/rpiv-todo",
     "npm:pi-vim",
     "npm:pi-claude-bridge"
-  ]
+  ],
+  "enableSkillCommands": true,
+  "fullscreenExitOutput": "transcript"
 }
