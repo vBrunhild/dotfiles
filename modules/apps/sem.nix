@@ -1,7 +1,9 @@
 {inputs, ...}: {
-  flake.modules.nixos.sem = {pkgs, ...}: {
+  flake.modules.nixos.sem = {pkgs, ...}: let
+    sem = inputs.sem.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  in {
     environment.systemPackages = [
-      inputs.sem.packages.${pkgs.stdenv.hostPlatform.system}.default
+      (sem.overrideAttrs {dontCargoUseSystemLibs = true;})
     ];
   };
 }
