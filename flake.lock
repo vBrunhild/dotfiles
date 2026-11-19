@@ -606,6 +606,32 @@
         "type": "github"
       }
     },
+    "nushell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ]
+      },
+      "locked": {
+        "dir": "scripts/nix",
+        "lastModified": 1794256610,
+        "narHash": "sha256-+lA9T0Wa/K50qCfyGFdNlEmCZWCeBk8KcxIvDCKk2no=",
+        "owner": "nushell",
+        "repo": "nushell",
+        "rev": "a4819256a2d875ca42c8600242388da291f3beaa",
+        "type": "github"
+      },
+      "original": {
+        "dir": "scripts/nix",
+        "owner": "nushell",
+        "ref": "0.117.0",
+        "repo": "nushell",
+        "type": "github"
+      }
+    },
     "path-server": {
       "flake": false,
       "locked": {
@@ -655,6 +681,7 @@
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-hplip": "nixpkgs-hplip",
         "nu-scripts": "nu-scripts",
+        "nushell": "nushell",
         "path-server": "path-server",
         "rea": "rea",
         "rust-overlay": "rust-overlay_2",

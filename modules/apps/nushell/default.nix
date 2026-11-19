@@ -21,40 +21,30 @@ in {
         zoxide init nushell > $out
       '';
 
-    nushell = pkgs.nushell.overrideAttrs (finalAttrs: old: {
-      version = "0.116.1";
-      src = pkgs.fetchFromGitHub {
-        owner = "nushell";
-        repo = "nushell";
-        tag = finalAttrs.version;
-        hash = "sha256-b62ICCP7Li88obcju4xBNVw7D+6TtRURrOUvzqcjHis=";
-      };
-      cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
-        inherit (finalAttrs) src;
-        name = "nushell-${finalAttrs.version}";
-        hash = finalAttrs.passthru.cargoHash;
-      };
-      passthru =
-        old.passthru
-        // {
-          cargoHash = "sha256-+81FRwTlR5NSJuoaH7KCK6Qy1DiU5/JKNqfaAhZmMes=";
-        };
-    });
+    vendored = drv:
+      drv.overrideAttrs {dontCargoUseSystemLibs = true;};
 
-    plugins = map (p: p.override {inherit nushell;}) [
-      # pkgs.nushellPlugins.polars
-      pkgs.nushellPlugins.query
-    ];
+    inherit (pkgs.stdenv.hostPlatform) system;
+
+    nushell = (vendored inputs.nushell.packages.${system}.nushell)
+        .overrideAttrs {doCheck = false;};
+
+    nushellPlugins = inputs.nushell.legacyPackages.${system}.nushellPlugins;
+
+    plugins = map vendored (with nushellPlugins; [
+      polars
+      query
+    ]);
   in {
     imports = [wlib.wrapperModules.nushell];
 
     package = nushell;
 
-    # --config/--env-config also apply to `nu -c` and scripts, which would run start-zellij
     wrapperImplementation = lib.mkForce "nix";
     flags."--config" = lib.mkForce null;
     flags."--env-config" = lib.mkForce null;
     runShell = [
+      # bash
       ''
         case "$*" in
           "" | -l | --login | -i | --interactive)
