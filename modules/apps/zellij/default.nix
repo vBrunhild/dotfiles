@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   ...
 }: let
@@ -35,6 +34,8 @@
     "atuin history start.*"
     "just"
     "ssh"
+    "pi"
+    "claude"
   ];
 
   autolockIgnore = [
@@ -91,52 +92,30 @@
       else "${indent}    ${key} \"${value}\"\n")
     attrs)
     + "${indent}}\n";
-
-  plugins = pkgs: let
-    rustPkgs = pkgs.extend (import inputs.rust-overlay);
-
-    craneLib = (inputs.crane.mkLib rustPkgs).overrideToolchain (
-      p: p.rust-bin.stable.latest.default.override {targets = ["wasm32-wasip1"];}
-    );
-
-    mkWasmPlugin = src: args: let
-      common = {
-        inherit src;
-        cargoExtraArgs = "--target wasm32-wasip1";
-        doCheck = false;
-      };
-    in
-      craneLib.buildPackage (common
-        // {
-          strictDeps = true;
-          cargoArtifacts = craneLib.buildDepsOnly common;
-        }
-        // args);
-  in {
-    zjstatus = mkWasmPlugin (craneLib.cleanCargoSource inputs.zjstatus) {
-      doNotSign = true;
-      buildInputs = [pkgs.libiconv];
-    };
-
-    zellij-autolock = mkWasmPlugin inputs.zellij-autolock {version = "0.3.0";};
-  };
 in {
-  perSystem = {pkgs, ...}: {
-    packages = plugins pkgs;
-  };
-
   flake.wrappers.zellij = {
     lib,
     pkgs,
     wlib,
     ...
   }: let
-    inherit (plugins pkgs) zellij-autolock zjstatus;
+    inherit (pkgs.zellijPlugins) autolock zjstatus;
     configDir = "${placeholder "out"}/zellij-config";
   in {
     imports = [wlib.modules.default];
 
     package = lib.mkDefault pkgs.zellij;
+
+    runtimeLibs = [
+      pkgs.fontconfig
+      pkgs.libglvnd
+      pkgs.libx11
+      pkgs.libxcb
+      pkgs.libxcursor
+      pkgs.libxi
+      pkgs.libxkbcommon
+      pkgs.wayland
+    ];
 
     env.ZELLIJ_CONFIG_DIR = configDir;
 
@@ -148,6 +127,34 @@ in {
         +
         # kdl
         ''
+          terminal {
+              font "JetBrainsMono Nerd Font"
+              font_size 10
+              opacity 0.9
+              blur true
+              theme {
+                  foreground "${palette.foreground}"
+                  background "${palette.background}"
+                  cursor "${palette.foreground}"
+                  black "${palette.black}"
+                  red "${palette.red}"
+                  green "${palette.green}"
+                  yellow "${palette.yellow}"
+                  blue "${palette.blue}"
+                  magenta "${palette.purple}"
+                  cyan "${palette.cyan}"
+                  white "${palette.white}"
+                  bright_black "${palette.light-gray}"
+                  bright_red "${palette.red}"
+                  bright_green "${palette.green}"
+                  bright_yellow "${palette.yellow}"
+                  bright_blue "${palette.blue}"
+                  bright_magenta "${palette.purple}"
+                  bright_cyan "${palette.cyan}"
+                  bright_white "${palette.dark-gray}"
+              }
+          }
+
           plugins {
               about location="zellij:about"
               compact-bar location="zellij:compact-bar" {
@@ -165,12 +172,12 @@ in {
               welcome-screen location="zellij:session-manager" {
                   welcome_screen true
               }
-              autolock location="file:${zellij-autolock}/bin/zellij-autolock.wasm" {
+              autolock location="file:${autolock}" {
                   is_enabled true
                   lock_regex ".*"
                   ignore_regex "${builtins.concatStringsSep "|" autolockIgnore}"
               }
-              zjstatus location="file:${zjstatus}/bin/zjstatus.wasm"
+              zjstatus location="file:${zjstatus}"
           }
 
           load_plugins {
