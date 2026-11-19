@@ -21,6 +21,7 @@
   "enableSkillCommands": true,
   "fullscreenExitOutput": "transcript",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.1"
-  }
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.2"
+  },
+  "tuiMode": "regular"
 }
