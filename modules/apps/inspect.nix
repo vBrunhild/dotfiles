@@ -1,7 +1,9 @@
 {inputs, ...}: {
-  flake.modules.nixos.inspect = {pkgs, ...}: {
+  flake.modules.nixos.inspect = {pkgs, ...}: let
+    inspect = inputs.inspect.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  in {
     environment.systemPackages = [
-      inputs.inspect.packages.${pkgs.stdenv.hostPlatform.system}.default
+      (inspect.overrideAttrs {dontCargoUseSystemLibs = true;})
     ];
   };
 }
