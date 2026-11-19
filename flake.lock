@@ -665,6 +665,23 @@
         "type": "github"
       }
     },
+    "pi-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795100446,
+        "narHash": "sha256-AQo/g8ZgqDL17+XuNSO1JZpWzxmQMefqFs7sjfWJENo=",
+        "owner": "carderne",
+        "repo": "pi-nvim",
+        "rev": "0e4234ef3333eb4d61e02a4347e436f96050f4b6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "carderne",
+        "ref": "v0.2.7",
+        "repo": "pi-nvim",
+        "type": "github"
+      }
+    },
     "rea": {
       "flake": false,
       "locked": {
@@ -701,6 +718,7 @@
         "nu-scripts": "nu-scripts",
         "nushell": "nushell",
         "path-server": "path-server",
+        "pi-nvim": "pi-nvim",
         "rea": "rea",
         "rust-overlay": "rust-overlay_2",
         "sem": "sem"

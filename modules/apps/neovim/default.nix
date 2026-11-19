@@ -12,7 +12,7 @@
     };
 
     neovim = pkgs.callPackage ./_neovim.nix {
-      inherit path-server;
+      inherit inputs path-server;
       ripgrep = wrappers.ripgrep.wrap {inherit pkgs;};
     };
   };

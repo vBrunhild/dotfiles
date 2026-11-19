@@ -23,7 +23,6 @@
 
     import-tree = {
       url = "github:denful/import-tree";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
     nix-wrapper-modules = {
@@ -64,7 +63,6 @@
 
     crane = {
       url = "github:ipetkov/crane";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     rust-overlay = {
@@ -79,6 +77,11 @@
 
     path-server = {
       url = "github:kunlinglio/path-server";
+      flake = false;
+    };
+
+    pi-nvim = {
+      url = "github:carderne/pi-nvim?ref=v0.2.7";
       flake = false;
     };
 

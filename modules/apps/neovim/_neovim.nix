@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   path-server,
   ripgrep,
   ...
@@ -10,16 +11,22 @@
     src = ./plugins/breadcrumbs;
   };
 
+  pi-nvim = pkgs.vimUtils.buildVimPlugin {
+    pname = "pi-nvim";
+    version = inputs.pi-nvim.shortRev or "unstable";
+    src = inputs.pi-nvim;
+  };
+
   neovim = pkgs.neovim-unwrapped;
   neovim-wrapped = pkgs.wrapNeovimUnstable neovim {
     withPython3 = false;
     withRuby = false;
     withNodeJs = false;
-    # configured rg only inside neovim, the shell keeps the plain one
     wrapperArgs = ["--prefix" "PATH" ":" "${ripgrep}/bin"];
     luaRcContent = builtins.readFile ./init.lua;
     plugins = [
       breadcrumbs
+      pi-nvim
       pkgs.vimPlugins.conform-nvim
       pkgs.vimPlugins.live-command-nvim
       pkgs.vimPlugins.lze
