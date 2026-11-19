@@ -82,16 +82,6 @@
       flake = false;
     };
 
-    zjstatus = {
-      url = "github:dj95/zjstatus?ref=v0.25.0";
-      flake = false;
-    };
-
-    zellij-autolock = {
-      url = "github:fresh2dev/zellij-autolock?ref=0.3.0";
-      flake = false;
-    };
-
     rea = {
       url = "github:morluto/rea?ref=rea-agents-6.8.0";
       flake = false;

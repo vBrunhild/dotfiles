@@ -685,9 +685,7 @@
         "path-server": "path-server",
         "rea": "rea",
         "rust-overlay": "rust-overlay_2",
-        "sem": "sem",
-        "zellij-autolock": "zellij-autolock",
-        "zjstatus": "zjstatus"
+        "sem": "sem"
       }
     },
     "rust-overlay": {
@@ -797,40 +795,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "zellij-autolock": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791058156,
-        "narHash": "sha256-HnFZgDT3jmjWPqbmHLos5pzwYjudYqeqSeV7t+LYMN0=",
-        "owner": "fresh2dev",
-        "repo": "zellij-autolock",
-        "rev": "421a389b5b4a6e63589783f981a51d3f553e528c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "fresh2dev",
-        "ref": "0.3.0",
-        "repo": "zellij-autolock",
-        "type": "github"
-      }
-    },
-    "zjstatus": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787855260,
-        "narHash": "sha256-Tn4PWTssBWTi76OaBl8bCjmMuAZAuS13zjHDJdAm3cA=",
-        "owner": "dj95",
-        "repo": "zjstatus",
-        "rev": "7f8689885d977f1b7e18d66909b3e2d48e489f5d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "dj95",
-        "ref": "v0.25.0",
-        "repo": "zjstatus",
         "type": "github"
       }
     }
