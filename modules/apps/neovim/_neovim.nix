@@ -27,6 +27,7 @@
     plugins = [
       breadcrumbs
       pi-nvim
+      pkgs.vimPlugins.atlas-nvim
       pkgs.vimPlugins.conform-nvim
       pkgs.vimPlugins.live-command-nvim
       pkgs.vimPlugins.lze

@@ -717,6 +717,11 @@ vim.cmd("colorscheme onedark")
 
 require("lze").load({
     {
+        "atlas.nvim",
+        event = "DeferredUIEnter",
+        after = function() require("atlas").setup() end
+    },
+    {
         "breadcrumbs",
         event = "DeferredUIEnter",
         after = function() require("breadcrumbs").setup() end
@@ -1142,6 +1147,7 @@ require("lze").load({
     },
     {
         "pi-nvim",
+        event = "DeferredUIEnter",
         after = function()
             require("pi-nvim").setup({
                 set_default_keymaps = false,
