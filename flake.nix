@@ -51,6 +51,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nushell = {
+      url = "github:nushell/nushell/0.117.0?dir=scripts/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
+
     nu-scripts = {
       url = "github:nushell/nu_scripts";
       flake = false;
