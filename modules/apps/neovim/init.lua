@@ -1141,6 +1141,14 @@ require("lze").load({
         end
     },
     {
+        "pi-nvim",
+        after = function()
+            require("pi-nvim").setup({
+                set_default_keymaps = false,
+            })
+        end
+    },
+    {
         "quicker.nvim",
         ft = "qf",
         keys = {
