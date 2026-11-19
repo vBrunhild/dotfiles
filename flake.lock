@@ -482,23 +482,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-hplip": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792276187,
-        "narHash": "sha256-9FNrqGCfacMkLsNLgDQFQwtIu/xqb4vIWjBhzaAzQ2k=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "50e858825dda8c0293d9dcae4af90456da5c26f2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "50e858825dda8c0293d9dcae4af90456da5c26f2",
-        "type": "github"
-      }
-    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1793504054,
@@ -714,7 +697,6 @@
         "nix-wrapper-modules": "nix-wrapper-modules",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_4",
-        "nixpkgs-hplip": "nixpkgs-hplip",
         "nu-scripts": "nu-scripts",
         "nushell": "nushell",
         "path-server": "path-server",
