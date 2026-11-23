@@ -67,6 +67,14 @@ in {
       run ln -sfn ${piPath}/mcp.json ${config.home.homeDirectory}/.pi/agent/mcp.json
     '';
 
+    # chisle hardcodes a footer badge, strip it after every (re)install
+    home.activation.chisleNoBadge = lib.hm.dag.entryAfter ["piSettings"] ''
+      f=${config.home.homeDirectory}/.pi/agent/npm/node_modules/chisle/pi-extension/index.js
+      if [ -f "$f" ]; then
+        run ${pkgs.gnused}/bin/sed -i "s|ctx.ui.setStatus('chisle', ctx.ui.theme.fg.*|ctx.ui.setStatus('chisle', undefined);|" "$f"
+      fi
+    '';
+
     home.file =
       {
         ".pi/agent/themes/palette.json".text = builtins.toJSON theme;
