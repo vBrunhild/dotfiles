@@ -15,7 +15,8 @@
       "command": "nu",
       "args": [
         "--mcp"
-      ]
+      ],
+      "timeout": 1800
     },
     "rea": {
       "command": "rea",
