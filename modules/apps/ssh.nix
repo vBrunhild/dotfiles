@@ -25,15 +25,18 @@
             ControlPath ~/.ssh/master-%r@%h:%p
 
           Host ped-stag
+            SetEnv TERM=xterm-256color
             User bruno.moretti
             HostName ped-stag.agencehost.com.br
 
           Host ped-prod
+            SetEnv TERM=xterm-256color
             User bruno.moretti
             HostName ped-prod.agencehost.com.br
             IdentityFile ~/.ssh/ped-prod.pem
 
           Host musk
+            SetEnv TERM=xterm-256color
             User bruno.moretti
             HostName musk.agencehost.com.br
             IdentityFile ~/.ssh/musk.pem
