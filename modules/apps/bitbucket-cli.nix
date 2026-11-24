@@ -2,9 +2,9 @@
   bitbucket-cli = pkgs:
     pkgs.buildGoModule {
       pname = "bitbucket-cli";
-      version = "0.32.1";
+      inherit (inputs._meta.bitbucket-cli) version;
       src = inputs.bitbucket-cli;
-      vendorHash = "sha256-9wjEq4a5snJJ4uD4y+O3wJ15vVNs6Mcu8JVG43n94To=";
+      vendorHash = "sha256-lkcck6ZdcBrCKRWATdbuhlOI8elfQh8yg1i4ePEzBaA=";
 
       ldflags = [
         "-s"
