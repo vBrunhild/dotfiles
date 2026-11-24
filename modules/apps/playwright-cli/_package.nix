@@ -22,8 +22,6 @@ buildNpmPackage (finalAttrs: {
 
   nativeBuildInputs = [makeBinaryWrapper];
 
-  # The vendored playwright expects browser revisions that rarely match the
-  # nixpkgs bundle, so point it straight at the nixpkgs chromium executable.
   postFixup = ''
     chromium=$(echo ${playwright-driver.browsers}/chromium-*/chrome-linux*/chrome)
     wrapProgram $out/bin/playwright-cli \
