@@ -1,16 +1,5 @@
 {
   "mcpServers": {
-    "dbhub": {
-      "command": "dbhub",
-      "args": [
-        "--transport",
-        "stdio"
-      ],
-      "enabled": false
-    },
-    "inspect": {
-      "command": "inspect-mcp"
-    },
     "nushell": {
       "command": "nu",
       "args": [
@@ -18,21 +7,11 @@
       ],
       "timeout": 1800
     },
-    "rea": {
-      "command": "rea",
-      "args": [
-        "mcp"
-      ],
-      "enabled": false
-    },
     "sem": {
       "command": "sem",
       "args": [
         "mcp"
       ]
-    },
-    "dozzle-prod": {
-      "url": "http://localhost:8081/api/mcp"
     }
   }
 }

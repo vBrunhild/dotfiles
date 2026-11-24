@@ -6,15 +6,11 @@
       bitbucket-cli
       boring
       bottom
-      claude
-      dbhub
       cli-tools
-      delta
       dev-tools
       direnv
       git
       gnupg
-      inspect
       jujutsu
       neovim
       nh
@@ -24,7 +20,6 @@
       pi
       playwright-cli
       podman
-      rea
       ripgrep
       sem
       ssh
