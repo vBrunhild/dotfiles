@@ -1,0 +1,85 @@
+[tack]
+type         = "flake"
+recomposable = true
+
+[all_follow]
+flake-parts  = "flake-parts"
+nixpkgs-lib  = "nixpkgs-lib"
+rust-overlay = "rust-overlay"
+
+[inputs]
+
+[inputs.agenix]
+url = "github:ryantm/agenix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.bitbucket-cli]
+url = "github:avivsinai/bitbucket-cli"
+tag = "v{version}"
+type = "fetch"
+
+[inputs.crane]
+url = "github:ipetkov/crane"
+
+[inputs.determinate]
+url = "github:DeterminateSystems/determinate"
+tag = "v{version}"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+follows = { nixpkgs-lib = "nixpkgs" }
+
+[inputs.hjem]
+url = "github:feel-co/hjem"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.import-tree]
+url = "github:denful/import-tree"
+
+[inputs.nix-wrapper-modules]
+url = "github:nix-community/nix-wrapper-modules"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nixos-wsl]
+url = "github:nix-community/nixos-wsl/main"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+
+[inputs.nu-scripts]
+url = "github:nushell/nu_scripts"
+type = "fetch"
+
+[inputs.nushell]
+url = "github:nushell/nushell"
+tag = "{version}"
+dir = "scripts/nix"
+follows = { nixpkgs = "nixpkgs", rust-overlay = "rust-overlay" }
+
+[inputs.path-server]
+url = "github:kunlinglio/path-server"
+tag = "v{version}"
+type = "fetch"
+
+[inputs.pi-nvim]
+url = "github:carderne/pi-nvim"
+tag = "v{version}"
+type = "fetch"
+
+[inputs.rust-overlay]
+url = "github:oxalica/rust-overlay"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.sem]
+url = "github:Ataraxy-Labs/sem"
+tag = "v{version}"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.tack]
+url = "github:manic-systems/tack"
+tag = "v{version}"

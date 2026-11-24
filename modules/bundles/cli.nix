@@ -23,6 +23,7 @@
       ripgrep
       sem
       ssh
+      tack
       tuicr
       usql
       zellij

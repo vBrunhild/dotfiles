@@ -1,83 +1,4 @@
 {
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
-
-    nixos-wsl = {
-      url = "github:nix-community/nixos-wsl/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
-
-    import-tree = {
-      url = "github:denful/import-tree";
-    };
-
-    nix-wrapper-modules = {
-      url = "github:nix-community/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    agenix = {
-      url = "github:ryantm/agenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    sem = {
-      url = "github:Ataraxy-Labs/sem/v0.29.1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nushell = {
-      url = "github:nushell/nushell/0.117.0?dir=scripts/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
-    };
-
-    nu-scripts = {
-      url = "github:nushell/nu_scripts";
-      flake = false;
-    };
-
-    crane = {
-      url = "github:ipetkov/crane";
-    };
-
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    path-server = {
-      url = "github:kunlinglio/path-server";
-      flake = false;
-    };
-
-    hjem = {
-      url = "github:feel-co/hjem";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    pi-nvim = {
-      url = "github:carderne/pi-nvim?ref=v0.2.7";
-      flake = false;
-    };
-
-    bitbucket-cli = {
-      url = "github:avivsinai/bitbucket-cli?ref=v0.32.1";
-      flake = false;
-    };
-  };
-
   nixConfig = {
     extra-substituters = [
       "https://nix-community.cachix.org"
@@ -87,7 +8,9 @@
     ];
   };
 
-  outputs = inputs:
+  outputs = {self, ...} @ args: let
+    inputs = (import ./.tack) {overrides = args.tackOverrides or {};};
+  in
     inputs.flake-parts.lib.mkFlake {inherit inputs;}
     (inputs.import-tree ./modules);
 }
