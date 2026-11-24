@@ -60,6 +60,7 @@ in {
       # nu
       ''
         use ${./op.nu} *
+        use ${./sql.nu} *
 
         source ${./prompt.nu}
         source ${./theme.nu}
