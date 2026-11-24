@@ -37,11 +37,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    inspect = {
-      url = "github:Ataraxy-Labs/inspect";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nushell = {
       url = "github:nushell/nushell/0.117.0?dir=scripts/nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -62,11 +57,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    delta = {
-      url = "github:zed-industries/delta-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     path-server = {
       url = "github:kunlinglio/path-server";
       flake = false;
@@ -74,16 +64,6 @@
 
     pi-nvim = {
       url = "github:carderne/pi-nvim?ref=v0.2.7";
-      flake = false;
-    };
-
-    rea = {
-      url = "github:morluto/rea?ref=rea-agents-6.8.0";
-      flake = false;
-    };
-
-    dbhub = {
-      url = "github:bytebase/dbhub?ref=v1.5.1";
       flake = false;
     };
 
