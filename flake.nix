@@ -62,6 +62,11 @@
       flake = false;
     };
 
+    hjem = {
+      url = "github:feel-co/hjem";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     pi-nvim = {
       url = "github:carderne/pi-nvim?ref=v0.2.7";
       flake = false;
