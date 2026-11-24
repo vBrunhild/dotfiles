@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "dbhub": {
-      "command": "dbhub",
-      "args": ["--transport", "stdio"]
-    }
-  }
-}
