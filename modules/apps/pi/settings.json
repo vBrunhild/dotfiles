@@ -23,7 +23,7 @@
   "enableSkillCommands": true,
   "fullscreenExitOutput": "transcript",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.2",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-better-edit\",\"scope\":\"user\"}": "2.19.3"
   },
   "tuiMode": "regular",
