@@ -30,6 +30,9 @@
       "args": [
         "mcp"
       ]
+    },
+    "dozzle-prod": {
+      "url": "http://localhost:8081/api/mcp"
     }
   }
 }
