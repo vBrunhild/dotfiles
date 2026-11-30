@@ -83,3 +83,6 @@ follows = { nixpkgs = "nixpkgs" }
 [inputs.tack]
 url = "github:manic-systems/tack"
 tag = "v{version}"
+
+[inputs.luciole]
+url = "github:noctalia-dev/luciole/cachix"
