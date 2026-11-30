@@ -29,8 +29,6 @@ in {
       |> lib.mapAttrs' (name: _:
         lib.nameValuePair ".pi/agent/skills/${name}" {source = "${piPath}/skills/${name}";});
   in {
-    imports = [inputs.hjem.nixosModules.default];
-
     environment.systemPackages = [pi-wrapped];
 
     hjem.users.${username}.files =

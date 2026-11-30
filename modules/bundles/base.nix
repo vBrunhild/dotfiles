@@ -6,6 +6,7 @@
       cursor
       fonts
       gtk
+      hjem
       home-manager
       locale
       nix
