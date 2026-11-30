@@ -3,6 +3,7 @@
     environment.systemPackages = [
       pkgs.awscli2
       pkgs.beans
+      pkgs.claude-code
       pkgs.curl
       pkgs.dust
       pkgs.eza
