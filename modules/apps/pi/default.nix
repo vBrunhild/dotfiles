@@ -37,6 +37,7 @@ in {
       {
         ".pi/agent/settings.json".source = "${piPath}/settings.json";
         ".pi/agent/mcp.json".source = "${piPath}/mcp.json";
+        ".pi/agent/APPEND_SYSTEM.md".source = "${piPath}/APPEND_SYSTEM.md";
         ".pi/agent/themes/palette.json".text = builtins.toJSON theme;
         ".pi/agent/skills/playwright-cli".source = "${pkgs.playwright-cli.src}/skills/playwright-cli";
       }
