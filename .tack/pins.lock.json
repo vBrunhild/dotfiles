@@ -8,6 +8,7 @@
     "hjem": "github:feel-co/hjem",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:denful/import-tree",
+    "luciole": "github:noctalia-dev/luciole/cachix",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixos-wsl": "github:nix-community/nixos-wsl/main",
     "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
@@ -91,6 +92,15 @@
     "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110
+  },
+  "luciole": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "luciole",
+    "rev": "27d64dc1a54dba8854e60cbd6b96655d193828f5",
+    "narHash": "sha256-HzjQNEitflB9I1R2IQQBQx9NElItT3J2yCdVuOlVbPg=",
+    "lastModified": 1796001553,
+    "public": true
   },
   "nix-wrapper-modules": {
     "type": "github",

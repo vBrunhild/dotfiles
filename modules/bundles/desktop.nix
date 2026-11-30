@@ -6,6 +6,7 @@
       desktop-services
       foot
       gui-apps
+      luciole
       niri
       noctalia
       pipewire
@@ -13,7 +14,6 @@
       sioyek
       spotify
       steam
-      thunar
       xserver
     ];
   };
