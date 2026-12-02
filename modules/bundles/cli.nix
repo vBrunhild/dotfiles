@@ -6,9 +6,7 @@
       bitbucket-cli
       boring
       bottom
-      claude
       cli-tools
-      delta
       dev-tools
       direnv
       git
@@ -19,11 +17,13 @@
       nix-ld
       nushell
       openssh
+      pi
       playwright-cli
       podman
       ripgrep
       sem
       ssh
+      tack
       tuicr
       usql
       zellij

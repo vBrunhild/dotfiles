@@ -362,6 +362,16 @@ vim.lsp.config["*"] = {
     root_markers = { ".git" },
 }
 
+vim.lsp.config("elixirls", {
+    root_markers = { "mix.exs", ".git" },
+    settings = {
+        elixirLS = {
+            dialyzerEnabled = true,
+            dialyzerFormat = "dialyxir_long",
+        }
+    }
+})
+
 vim.lsp.config("harper_ls", {
     filetypes = {
         "gitcommit",
@@ -418,8 +428,10 @@ vim.lsp.enable({
     "ansiblels",
     "clangd",
     "cssls",
+    "dexter",
     "docker_language_server",
     "dprint",
+    "elixirls",
     "golangci_lint_ls",
     "gopls",
     "groovyls",
@@ -704,6 +716,11 @@ require("onedarkpro").setup({
 vim.cmd("colorscheme onedark")
 
 require("lze").load({
+    {
+        "atlas.nvim",
+        event = "DeferredUIEnter",
+        after = function() require("atlas").setup() end
+    },
     {
         "breadcrumbs",
         event = "DeferredUIEnter",
@@ -1125,6 +1142,15 @@ require("lze").load({
                 callback = function()
                     minitrailspace.trim_last_lines()
                 end
+            })
+        end
+    },
+    {
+        "pi-nvim",
+        event = "DeferredUIEnter",
+        after = function()
+            require("pi-nvim").setup({
+                set_default_keymaps = false,
             })
         end
     },

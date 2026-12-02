@@ -1,11 +1,13 @@
-let
-  playwright-cli = pkgs: pkgs.callPackage ./_package.nix {};
-in {
+{
   perSystem = {pkgs, ...}: {
-    packages.playwright-cli = playwright-cli pkgs;
+    packages.playwright-cli = pkgs.callPackage ./_package.nix {};
   };
 
   flake.modules.nixos.playwright-cli = {pkgs, ...}: {
-    environment.systemPackages = [(playwright-cli pkgs)];
+    nixpkgs.overlays = [
+      (final: _: {playwright-cli = final.callPackage ./_package.nix {};})
+    ];
+
+    environment.systemPackages = [pkgs.playwright-cli];
   };
 }

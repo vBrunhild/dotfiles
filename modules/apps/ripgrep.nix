@@ -5,22 +5,19 @@ in {
     imports = [wlib.wrapperModules.ripgrep];
 
     settings = {
-      max-columns = 150;
-      max-columns-preview = true;
       smart-case = true;
       hidden = true;
-      glob = "!.git/*";
+      no-require-git = true;
     };
+
+    ignores = ''
+      .git/
+      .jj/
+    '';
   };
 
   flake.modules.nixos.ripgrep = {
-    config,
-    lib,
-    ...
-  }: {
     imports = [wrappers.ripgrep.install];
-
-    # hiPrio: neovim bundles a plain ripgrep for standalone use
-    environment.systemPackages = [(lib.hiPrio config.wrappers.ripgrep.wrapper)];
+    wrappers.ripgrep.enable = true;
   };
 }

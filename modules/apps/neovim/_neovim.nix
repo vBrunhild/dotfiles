@@ -1,6 +1,8 @@
 {
   pkgs,
+  inputs,
   path-server,
+  ripgrep,
   ...
 }: let
   breadcrumbs = pkgs.vimUtils.buildVimPlugin {
@@ -9,14 +11,23 @@
     src = ./plugins/breadcrumbs;
   };
 
+  pi-nvim = pkgs.vimUtils.buildVimPlugin {
+    pname = "pi-nvim";
+    version = inputs.pi-nvim.shortRev or "unstable";
+    src = inputs.pi-nvim;
+  };
+
   neovim = pkgs.neovim-unwrapped;
   neovim-wrapped = pkgs.wrapNeovimUnstable neovim {
     withPython3 = false;
     withRuby = false;
     withNodeJs = false;
+    wrapperArgs = ["--prefix" "PATH" ":" "${ripgrep}/bin"];
     luaRcContent = builtins.readFile ./init.lua;
     plugins = [
       breadcrumbs
+      pi-nvim
+      pkgs.vimPlugins.atlas-nvim
       pkgs.vimPlugins.conform-nvim
       pkgs.vimPlugins.live-command-nvim
       pkgs.vimPlugins.lze
@@ -71,7 +82,6 @@ in
       pkgs.markdown-oxide
       pkgs.nil
       pkgs.nixd
-      pkgs.ripgrep
       pkgs.taplo
       pkgs.vscode-langservers-extracted
     ];

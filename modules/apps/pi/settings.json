@@ -1,0 +1,38 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.6.0",
+  "theme": "palette",
+  "defaultProvider": "claude-bridge",
+  "defaultModel": "claude-opus-5-5",
+  "defaultThinkingLevel": "off",
+  "defaultTools": [
+    "+codemode"
+  ],
+  "enableInstallTelemetry": false,
+  "quietStartup": false,
+  "packages": [
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:pi-vim",
+    "npm:pi-claude-bridge",
+    "npm:pi-subagents",
+    "npm:pi-nvim",
+    "npm:pi-better-edit",
+    "npm:chisle",
+    "npm:@narumitw/pi-plan-mode",
+    "npm:@juicesharp/rpiv-args",
+    "npm:billion-context"
+  ],
+  "enableSkillCommands": true,
+  "fullscreenExitOutput": "transcript",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-better-edit\",\"scope\":\"user\"}": "2.21.2",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.63.3"
+  },
+  "tuiMode": "regular",
+  "enabledModels": [
+    "claude-bridge/claude-sonnet-5-5",
+    "claude-bridge/claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "nushell": {
+      "command": "nu",
+      "args": [
+        "--mcp"
+      ],
+      "timeout": 1800
+    },
+    "sem": {
+      "command": "sem",
+      "args": [
+        "mcp"
+      ]
+    },
+    "dozzle-prod": {
+      "url": "http://localhost:8081/api/mcp"
+    },
+    "radar": {
+      "url": "https://radar.brunhild.org/mcp-readonly"
+    }
+  }
+}

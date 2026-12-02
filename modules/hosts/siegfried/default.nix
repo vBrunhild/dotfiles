@@ -7,6 +7,7 @@ in {
       modules.base
       modules.cli
       modules.desktop
+      modules.earlyoom
       modules.zerotier
     ];
 
@@ -26,6 +27,18 @@ in {
       "net.ipv4.ip_forward" = 1;
       "net.ipv6.conf.all.forwarding" = 1;
     };
+
+    zramSwap = {
+      enable = true;
+      memoryPercent = 50;
+    };
+
+    swapDevices = [
+      {
+        device = "/var/lib/swapfile";
+        size = 8 * 1024;
+      }
+    ];
 
     boot.loader = {
       systemd-boot.enable = true;

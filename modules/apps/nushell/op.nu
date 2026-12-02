@@ -1,25 +1,3 @@
-export def read-env [] {
-  let $env_file = if $in == null {
-    pwd | path join '.env'
-  } else {
-    $in
-  }
-
-  open $env_file
-  | lines
-  | where {|line| $line != "" and not ($line | str starts-with "#") }
-  | parse '{key}={value}'
-  | update value {|row|
-    $row.value
-    | split row "#"
-    | first
-    | str trim
-    | str trim -c '"'
-    | str trim -c "'"
-  }
-  | transpose -r -d
-}
-
 export def popup [...files: path] {
   let files = $files | each {|file| glob $file } | flatten;
 

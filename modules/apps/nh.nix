@@ -5,6 +5,7 @@ in {
   flake.wrappers.nh = {wlib, ...}: {
     imports = [wlib.wrapperModules.nh];
     flake = meta.dotfiles;
+    searchChannel = "nixos-unstable";
   };
 
   flake.modules.nixos.nh = {
