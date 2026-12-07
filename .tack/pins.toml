@@ -49,7 +49,7 @@ url = "github:nix-community/nixos-wsl/main"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 
 [inputs.nu-scripts]
 url = "github:nushell/nu_scripts"
