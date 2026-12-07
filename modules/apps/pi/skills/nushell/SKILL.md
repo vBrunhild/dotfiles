@@ -1,6 +1,6 @@
 ---
 name: nushell
-description: Use when writing or running Nushell commands, scripts, or pipelines - via the Nushell MCP server (mcp__plugin_nushell_nushell__evaluate), via Bash (nu -c), or in .nu script files. Also use when working with structured data (JSON, YAML, TOML, CSV, Parquet, SQLite), doing ad-hoc data analysis or exploration, or when the user's shell is Nushell.
+description: Use when writing or running Nushell commands, scripts, or pipelines - via the Nushell MCP server (mcp__nushell__evaluate), via Bash (nu -c), or in .nu script files. Also use when working with structured data (JSON, YAML, TOML, CSV, Parquet, SQLite), doing ad-hoc data analysis or exploration, or when the user's shell is Nushell.
 ---
 
 # Using Nushell
@@ -8,7 +8,7 @@ description: Use when writing or running Nushell commands, scripts, or pipelines
 Nushell is a structured-data shell. Commands pass **tables, records, and lists** through pipelines - not text.
 
 **Two execution paths:**
-- **MCP server**: `mcp__plugin_nushell_nushell__evaluate` - persistent REPL (variables survive across calls)
+- **MCP server**: `mcp__nushell__evaluate` - persistent REPL (variables survive across calls)
 - **Bash tool**: `nu -c '<code>'` - one-shot (use single quotes for outer wrapper)
 
 ## Critical Rules
@@ -72,6 +72,6 @@ Read the relevant file(s) based on what you need:
 
 ## MCP Server Quick Notes
 
-- `mcp__plugin_nushell_nushell__evaluate` - run code; `mcp__plugin_nushell_nushell__list_commands` - discover; `mcp__plugin_nushell_nushell__command_help` - help
+- `mcp__nushell__evaluate` - run code; `mcp__nushell__list_commands` - discover; `mcp__nushell__command_help` - help
 - State persists between calls. `$history` stores prior results (access `$history.0`, etc.)
 - Use `| to text` or `| to json` for large outputs. Use `ansi strip` for color removal.

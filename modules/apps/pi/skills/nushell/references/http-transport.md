@@ -6,10 +6,10 @@ The Nushell MCP server can run in **stdio** (default) or **HTTP** transport mode
 
 | Tool | stdio parameter | HTTP parameter |
 |---|---|---|
-| `mcp__plugin_nushell_nushell__evaluate` | `command` | `input` |
-| `mcp__plugin_nushell_nushell__command_help` | `command` | `name` |
+| `mcp__nushell__evaluate` | `command` | `input` |
+| `mcp__nushell__command_help` | `command` | `name` |
 
-`mcp__plugin_nushell_nushell__list_commands` uses `find` in both modes.
+`mcp__nushell__list_commands` uses `find` in both modes.
 
 ## Print Behavior
 
