@@ -38,6 +38,8 @@ in {
         ".pi/agent/APPEND_SYSTEM.md".source = "${piPath}/APPEND_SYSTEM.md";
         ".pi/agent/themes/palette.json".text = builtins.toJSON theme;
         ".pi/agent/skills/playwright-cli".source = "${pkgs.playwright-cli.src}/skills/playwright-cli";
+        ".pi/agent/skills/open-code-review".source = "${pkgs.open-code-review.src}/skills/open-code-review";
+        ".pi/agent/skills/open-code-review-delegate".source = "${pkgs.open-code-review.src}/skills/open-code-review-delegate";
       }
       // skills;
 

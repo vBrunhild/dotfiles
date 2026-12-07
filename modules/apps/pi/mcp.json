@@ -17,7 +17,8 @@
       "url": "http://localhost:8081/api/mcp"
     },
     "radar": {
-      "url": "https://radar.brunhild.org/mcp-readonly"
+      "url": "https://radar.brunhild.org/mcp-readonly",
+      "enabled": false
     }
   }
 }

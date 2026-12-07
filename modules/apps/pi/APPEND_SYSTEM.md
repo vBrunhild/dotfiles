@@ -57,6 +57,13 @@ Never cut: validation at trust boundaries, error handling that prevents data los
 - Doc comments: one line of intent or contract. No architecture essays, no process notes. Prose that restates code goes stale.
 - Structured log events with fields, not interpolated strings.
 
+# MCP
+
+All MCP tools are available only through `codemode`. Call them as `tools.mcp__<server>__<tool>(args)` inside a codemode script. Use `searchTools(query)` to find a tool and its arguments.
+
+- **nushell**: a persistent Nushell REPL. Use `mcp__nushell__evaluate({input})` in place of `bash` for shell commands. Variables, `$env` and `cd` persist between calls. Each call returns only the value of its last expression, so return a record to get several values. Use `mcp__nushell__command_help` and `mcp__nushell__list_commands` to look up commands.
+- **sem**: entity-level (function, class, method) code queries for Git repos. Use `sem_find` and `sem_grep` to locate code, `sem_impact` to see what a change touches, and `sem_diff` to list changed entities. Use `sem_check` to run builds and tests, `sem_certify` to see what to review in a commit range, and `sem_graph` and `sem_history` for structure and history.
+
 # Writing
 
 Apply to docs, comments and commit messages. Based on ASD-STE100 (Simplified Technical English): text must be understood on the first read, including by non-native readers and translation tools.

@@ -11,9 +11,10 @@
     "luciole": "github:noctalia-dev/luciole/cachix",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixos-wsl": "github:nix-community/nixos-wsl/main",
-    "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
+    "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "nu-scripts": "github:nushell/nu_scripts",
     "nushell": "github:nushell/nushell",
+    "open-code-review": "github:alibaba/open-code-review",
     "path-server": "github:kunlinglio/path-server",
     "pi-nvim": "github:carderne/pi-nvim",
     "rust-overlay": "github:oxalica/rust-overlay",
@@ -119,12 +120,11 @@
     "lastModified": 1794368463
   },
   "nixpkgs": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "nixpkgs",
-    "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
-    "narHash": "sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q=",
-    "lastModified": 1795371335
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+    "lastModified": 1796087880
   },
   "nixpkgs-lib": {
     "type": "github",
@@ -151,6 +151,21 @@
     "lastModified": 1794256610,
     "tag": "0.117.0",
     "version": "0.117.0"
+  },
+  "open-code-review": {
+    "type": "github",
+    "owner": "alibaba",
+    "repo": "open-code-review",
+    "rev": "90457245bcd4a0af3ad32856c8a4f03051c43e5f",
+    "narHash": "sha256-HGtOb2CQbKgl1GKKt1SI42ErIHc95+oWL5HqSf683e8=",
+    "lastModified": 1796356640,
+    "archive": {
+      "hash": "sha256-IXCHhIYJUL3tHpOwHR0nJibNyt6S6Cdyjtz4kFl0DqI=",
+      "outHash": "sha256-IPMibFLZoMxXSf49oVIoBAMO1HE8Q4hEgZSmfOfvznA="
+    },
+    "public": true,
+    "tag": "v1.14.9",
+    "version": "1.14.9"
   },
   "path-server": {
     "type": "github",

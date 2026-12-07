@@ -1,6 +1,7 @@
 {
   flake.modules.nixos.gui-apps = {pkgs, ...}: {
     environment.systemPackages = [
+      pkgs.blender
       pkgs.brave
       pkgs.dbeaver-bin
       pkgs.dragon-drop
