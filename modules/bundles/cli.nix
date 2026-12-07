@@ -16,6 +16,7 @@
       nh
       nix-ld
       nushell
+      open-code-review
       openssh
       pi
       playwright-cli
